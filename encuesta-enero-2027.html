@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuesta de enero · Método NEXPOL</title>
+<style>
+  :root{--bg:#0f1b2d;--card:#17263d;--card2:#1d3150;--txt:#eaf0f8;--mut:#9fb2cc;--acc:#f5b301;--ok:#27c281;--line:#2a4166}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45}
+  header{padding:22px 18px 10px;max-width:720px;margin:0 auto}
+  header small{color:var(--acc);letter-spacing:.12em;font-weight:700}
+  h1{font-size:1.5rem;margin:.2rem 0 .4rem}
+  header p{color:var(--mut);margin:.2rem 0}
+  .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 18px;border-bottom:1px solid var(--line)}
+  .bar div{max-width:720px;margin:0 auto}
+  .track{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--acc);transition:width .25s}
+  .bar span{font-size:.78rem;color:var(--mut)}
+  main{max-width:720px;margin:0 auto;padding:12px 14px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+  section h2{font-size:1.1rem;margin:0 0 4px}
+  section .sub{color:var(--mut);font-size:.88rem;margin:0 0 10px}
+  .q{margin:16px 0 4px}
+  label.l{display:block;font-weight:600;margin-bottom:6px}
+  .hint{color:var(--mut);font-size:.82rem;font-weight:400}
+  input[type=text],input[type=number],textarea{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+  .opts{display:flex;flex-direction:column;gap:7px}
+  .opt{display:flex;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+  .opt input{accent-color:var(--acc);width:18px;height:18px;flex:none}
+  .opt:has(input:checked){border-color:var(--acc);background:#243b5f}
+  .range{display:flex;align-items:center;gap:12px}
+  .range input{flex:1;accent-color:var(--acc)}
+  .val{min-width:44px;text-align:center;font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:5px 0;color:var(--mut)}
+  .val.on{color:#111;background:var(--acc);border-color:var(--acc)}
+  .ends{display:flex;justify-content:space-between;color:var(--mut);font-size:.75rem;margin-top:2px}
+  .fb{border-color:var(--acc)}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px;cursor:pointer}
+  .wa{background:var(--ok);color:#06241a}
+  .cp{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+  .err{color:#ff8a8a;font-size:.88rem;display:none;margin-top:8px}
+  .ok{color:var(--ok);font-size:.88rem;display:none;margin-top:8px}
+  .navidad{margin-top:18px;padding:16px;border:1px dashed var(--acc);border-radius:14px;background:var(--card2);text-align:center}
+  .navidad .tree{font-size:1.8rem}
+  .navidad p{margin:6px 0}
+  .navidad .firma{color:var(--mut);font-size:.85rem}
+  footer{color:var(--mut);font-size:.78rem;text-align:center;padding:10px 20px 30px}
+</style>
+</head>
+<body>
+
+<header>
+  <small>MÉTODO NEXPOL · ACADEMIA ÁNGELES CUSTODIOS</small>
+  <h1>Encuesta para tu planificación de ENERO</h1>
+  <p>Unos 8–10 minutos. Contesta con sinceridad: lo que me digas, bueno o malo, me sirve para ajustar tu plan y mejorar el servicio.</p>
+  <p>Tus respuestas se guardan en este dispositivo mientras las rellenas, así que puedes parar y seguir luego.</p>
+</header>
+
+<div class="bar"><div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <span id="pct">0% completado</span>
+</div></div>
+
+<main>
+<form id="f" autocomplete="off" onsubmit="return false">
+
+<section>
+  <h2>👤 Tus datos</h2>
+  <div class="q"><label class="l" for="nombre">Nombre y apellidos</label>
+  <input type="text" id="nombre" data-k="Nombre" data-req="1" placeholder="Ej.: María Pérez"></div>
+</section>
+
+<section>
+  <h2>🗓️ 1. Balance del mes</h2>
+  <div class="q"><label class="l">¿Cuánto has cumplido de la planificación enviada? <span class="hint">(1 = casi nada · 10 = todo)</span></label>
+    <div class="range"><input type="range" min="1" max="10" data-k="Cumplimiento (1-10)" data-type="range"><span class="val">–</span></div></div>
+  <div class="q"><label class="l">¿Cómo has sentido la carga de trabajo?</label>
+    <div class="opts" data-k="Carga de trabajo">
+      <label class="opt"><input type="radio" name="carga" value="Muy alta"> Muy alta</label>
+      <label class="opt"><input type="radio" name="carga" value="Ajustada"> Ajustada</label>
+      <label class="opt"><input type="radio" name="carga" value="Me ha sobrado margen"> Me ha sobrado margen</label>
+    </div></div>
+  <div class="q"><label class="l">¿Qué te ha bloqueado más este mes? <span class="hint">(puedes marcar varias)</span></label>
+    <div class="opts" data-k="Bloqueos" data-multi="1">
+      <label class="opt"><input type="checkbox" value="Falta de tiempo"> Falta de tiempo</label>
+      <label class="opt"><input type="checkbox" value="Concentración"> Concentración</label>
+      <label class="opt"><input type="checkbox" value="Alguna asignatura concreta"> Alguna asignatura concreta</label>
+      <label class="opt"><input type="checkbox" value="Cansancio / falta de energía"> Cansancio / falta de energía</label>
+      <label class="opt"><input type="checkbox" value="Trabajo / familia"> Trabajo / familia</label>
+      <label class="opt"><input type="checkbox" value="Nada relevante"> Nada relevante</label>
+    </div>
+    <textarea data-k="Bloqueos (detalle)" placeholder="Si quieres, cuéntame más (qué asignatura, qué pasó…)" style="margin-top:8px"></textarea></div>
+</section>
+
+<section>
+  <h2>📚 2. Estado del temario (Temas 1-45)</h2>
+  <p class="sub">Actualizado respecto al mes pasado. Escribe los números de tema separados por comas.</p>
+  <div class="q"><label class="l">Temas controlados <span class="hint">(repaso rápido y test)</span></label>
+    <textarea data-k="Temas controlados" placeholder="Ej.: 1, 2, 3, 7, 8"></textarea></div>
+  <div class="q"><label class="l">Temas atascados <span class="hint">(necesitan otra vuelta o más profundidad)</span></label>
+    <textarea data-k="Temas atascados" placeholder="Ej.: 4, 5, 12"></textarea></div>
+  <div class="q"><label class="l">Temas en blanco <span class="hint">(sin tocar o completamente olvidados)</span></label>
+    <textarea data-k="Temas en blanco" placeholder="Ej.: 20, 21, 22"></textarea></div>
+</section>
+
+<section>
+  <h2>🧠 3. Termómetro físico y mental</h2>
+  <div class="q"><label class="l">Motivación / ánimo <span class="hint">(1 = por los suelos · 10 = a tope)</span></label>
+    <div class="range"><input type="range" min="1" max="10" data-k="Motivación (1-10)" data-type="range"><span class="val">–</span></div></div>
+  <div class="q"><label class="l">Ansiedad o agobio <span class="hint">(1 = tranquilo/a · 10 = desbordado/a)</span></label>
+    <div class="range"><input type="range" min="1" max="10" data-k="Ansiedad/agobio (1-10)" data-type="range"><span class="val">–</span></div></div>
+  <div class="q"><label class="l">¿Cómo llevas las pruebas físicas? <span class="hint">(sensaciones, molestias, evolución, marcas)</span></label>
+    <textarea data-k="Físicas"></textarea></div>
+  <div class="q"><label class="l">¿Has podido entrenar y descansar como necesitabas?</label>
+    <div class="opts" data-k="Entreno y descanso">
+      <label class="opt"><input type="radio" name="ent" value="Sí"> Sí</label>
+      <label class="opt"><input type="radio" name="ent" value="En parte"> En parte</label>
+      <label class="opt"><input type="radio" name="ent" value="No"> No</label>
+    </div></div>
+</section>
+
+<section>
+  <h2>⏰ 4. Tu disponibilidad en enero</h2>
+  <div class="q"><label class="l">¿Ha cambiado algo en tu horario de cara a enero? <span class="hint">(trabajo, clases, entreno, familia)</span></label>
+    <textarea data-k="Cambios de horario en enero"></textarea></div>
+  <div class="q"><label class="l">¿Cómo has llevado estas fechas de Navidad?</label>
+    <div class="opts" data-k="Navidad">
+      <label class="opt"><input type="radio" name="nav" value="He estudiado con normalidad"> He estudiado con normalidad</label>
+      <label class="opt"><input type="radio" name="nav" value="He estudiado algo, a menor ritmo"> He estudiado algo, a menor ritmo</label>
+      <label class="opt"><input type="radio" name="nav" value="Ha sido un parón"> Ha sido un parón</label>
+    </div></div>
+  <div class="q"><label class="l">Días ocupados o viajes previstos en enero</label>
+    <textarea data-k="Días ocupados/viajes enero" placeholder="Ej.: del 7 al 9 fuera, los sábados trabajo…"></textarea></div>
+</section>
+
+<section class="fb">
+  <h2>⭐ 5. Tu opinión sobre la planificación</h2>
+  <p class="sub">Esta es la parte más importante para mí. Dime lo que piensas de verdad.</p>
+  <div class="q"><label class="l">¿Cuánto te está sirviendo la planificación mensual? <span class="hint">(1 = nada · 10 = muchísimo)</span></label>
+    <div class="range"><input type="range" min="1" max="10" data-k="Utilidad planificación (1-10)" data-type="range"><span class="val">–</span></div></div>
+  <div class="q"><label class="l">¿Cómo la ves de realista?</label>
+    <div class="opts" data-k="Realismo">
+      <label class="opt"><input type="radio" name="real" value="Demasiado exigente"> Demasiado exigente</label>
+      <label class="opt"><input type="radio" name="real" value="Bien ajustada a mi vida real"> Bien ajustada a mi vida real</label>
+      <label class="opt"><input type="radio" name="real" value="Demasiado floja"> Demasiado floja</label>
+    </div></div>
+  <div class="q"><label class="l">¿El formato te resulta claro y fácil de seguir?</label>
+    <div class="opts" data-k="Formato">
+      <label class="opt"><input type="radio" name="form" value="Muy claro, lo uso a diario"> Muy claro, lo uso a diario</label>
+      <label class="opt"><input type="radio" name="form" value="Claro, pero lo consulto poco"> Claro, pero lo consulto poco</label>
+      <label class="opt"><input type="radio" name="form" value="Me pierdo / me cuesta seguirlo"> Me pierdo / me cuesta seguirlo</label>
+    </div></div>
+  <div class="q"><label class="l">¿Qué es lo que más te ayuda de tu planificación?</label>
+    <textarea data-k="Lo que más ayuda"></textarea></div>
+  <div class="q"><label class="l">¿Qué cambiarías, quitarías o añadirías?</label>
+    <textarea data-k="Qué cambiaría"></textarea></div>
+  <div class="q"><label class="l">El seguimiento personalizado, ¿te parece…?</label>
+    <div class="opts" data-k="Seguimiento personalizado">
+      <label class="opt"><input type="radio" name="seg" value="Quiero más contacto"> Quiero más contacto</label>
+      <label class="opt"><input type="radio" name="seg" value="Está bien así"> Está bien así</label>
+      <label class="opt"><input type="radio" name="seg" value="Prefiero menos contacto"> Prefiero menos contacto</label>
+    </div></div>
+  <div class="q"><label class="l">¿Usas el chat de dudas?</label>
+    <div class="opts" data-k="Chat de dudas">
+      <label class="opt"><input type="radio" name="chat" value="Sí, y me resuelve lo que necesito"> Sí, y me resuelve lo que necesito</label>
+      <label class="opt"><input type="radio" name="chat" value="Sí, pero me falta algo"> Sí, pero me falta algo</label>
+      <label class="opt"><input type="radio" name="chat" value="Casi no lo uso"> Casi no lo uso</label>
+      <label class="opt"><input type="radio" name="chat" value="No lo uso"> No lo uso</label>
+    </div>
+    <textarea data-k="Chat de dudas (comentario)" placeholder="Comentario opcional (tiempo de respuesta, utilidad…)" style="margin-top:8px"></textarea></div>
+  <div class="q"><label class="l">¿Sientes que has avanzado desde que empezaste con el servicio? ¿En qué lo notas más?</label>
+    <textarea data-k="Avance percibido"></textarea></div>
+  <div class="q"><label class="l">¿Recomendarías este servicio a un compañero? <span class="hint">(0 = nada probable · 10 = seguro)</span></label>
+    <div class="range"><input type="range" min="0" max="10" data-k="Recomendaría (0-10)" data-type="range"><span class="val">–</span></div>
+    <textarea data-k="Por qué" placeholder="¿Por qué?" style="margin-top:8px"></textarea></div>
+</section>
+
+<section>
+  <h2>💬 6. Libre</h2>
+  <div class="q"><label class="l">¿Algo más antes de que prepare tu plan de enero? <span class="hint">(situación personal, objetivos para el nuevo año, sugerencias…)</span></label>
+    <textarea data-k="Comentario libre"></textarea></div>
+</section>
+
+<section>
+  <h2>📤 Enviar</h2>
+  <p class="sub">Al pulsar el botón se abrirá WhatsApp con tus respuestas ya escritas. Solo tienes que darle a enviar.</p>
+  <div class="actions">
+    <button class="wa" id="bwa" type="button">Enviar por WhatsApp</button>
+    <button class="cp" id="bcp" type="button">Copiar mis respuestas</button>
+  </div>
+  <div class="err" id="err">Falta tu nombre. Escríbelo arriba para poder enviarlo.</div>
+  <div class="ok" id="ok">Copiado. Pégalo en el chat con tu coach.</div>
+  <div class="navidad">
+    <div class="tree">🎄✨</div>
+    <p><strong>¡Feliz Navidad!</strong></p>
+    <p>Gracias por tu esfuerzo y tu sinceridad durante todo este año. Disfruta de estos días con los tuyos, descansa y recarga pilas: en enero volvemos con más fuerza. 💪</p>
+    <p class="firma">Un abrazo, tu coach · Academia Ángeles Custodios</p>
+  </div>
+</section>
+
+</form>
+</main>
+
+<footer>Método NEXPOL · Academia Ángeles Custodios</footer>
+
+<script>
+// ====== CONFIGURACIÓN (rellena esto antes de publicar) ======
+// Número de WhatsApp del coach en formato internacional SIN + ni espacios. Ej.: "34600111222"
+// Si lo dejas vacío, WhatsApp abre el selector de contactos y el alumno elige el chat.
+var WHATSAPP_NUMBER = "34600210847";
+var TITULO = "ENCUESTA ENERO 2027";
+// ============================================================
+
+var KEY = "nexpol_encuesta_enero_2027";
+var f = document.getElementById("f");
+var fields = Array.prototype.slice.call(f.querySelectorAll("[data-k]"));
+var state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+function valueOf(el) {
+  var k = el.getAttribute("data-k");
+  if (el.classList.contains("opts")) {
+    var sel = Array.prototype.slice.call(el.querySelectorAll("input:checked")).map(function (i) { return i.value; });
+    return sel.join(", ");
+  }
+  if (el.getAttribute("data-type") === "range") {
+    return el.getAttribute("data-set") === "1" ? el.value : "";
+  }
+  return (el.value || "").trim();
+}
+
+function progress() {
+  var done = 0;
+  fields.forEach(function (el) { if (valueOf(el)) done++; });
+  var p = Math.round(done / fields.length * 100);
+  document.getElementById("fill").style.width = p + "%";
+  document.getElementById("pct").textContent = p + "% completado";
+}
+
+function collect() {
+  var out = {};
+  fields.forEach(function (el) { out[el.getAttribute("data-k")] = valueOf(el); });
+  return out;
+}
+
+function persist() { state = collect(); save(); progress(); }
+
+// restaurar
+fields.forEach(function (el) {
+  var k = el.getAttribute("data-k"), v = state[k];
+  if (!v) return;
+  if (el.classList.contains("opts")) {
+    var vals = v.split(", ");
+    el.querySelectorAll("input").forEach(function (i) { i.checked = vals.indexOf(i.value) > -1; });
+  } else if (el.getAttribute("data-type") === "range") {
+    el.value = v; el.setAttribute("data-set", "1");
+    var s = el.parentNode.querySelector(".val"); s.textContent = v; s.classList.add("on");
+  } else { el.value = v; }
+});
+
+fields.forEach(function (el) {
+  if (el.getAttribute("data-type") === "range") {
+    el.addEventListener("input", function () {
+      el.setAttribute("data-set", "1");
+      var s = el.parentNode.querySelector(".val"); s.textContent = el.value; s.classList.add("on");
+      persist();
+    });
+  } else {
+    el.addEventListener("input", persist);
+    el.addEventListener("change", persist);
+  }
+});
+progress();
+
+function buildText() {
+  var d = collect();
+  var lines = ["📋 " + TITULO, ""];
+  Object.keys(d).forEach(function (k) {
+    if (d[k]) lines.push("• " + k + ": " + d[k]);
+  });
+  return lines.join("\n");
+}
+
+function needName() {
+  var n = document.getElementById("nombre").value.trim();
+  document.getElementById("err").style.display = n ? "none" : "block";
+  return !n;
+}
+
+document.getElementById("bwa").addEventListener("click", function () {
+  if (needName()) { document.getElementById("nombre").focus(); return; }
+  var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildText());
+  window.location.href = url;
+});
+
+document.getElementById("bcp").addEventListener("click", function () {
+  if (needName()) { document.getElementById("nombre").focus(); return; }
+  var t = buildText(), ok = document.getElementById("ok");
+  function done() { ok.style.display = "block"; setTimeout(function () { ok.style.display = "none"; }, 3500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done, fallback);
+  } else { fallback(); }
+  function fallback() {
+    var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta);
+  }
+});
+</script>
+</body>
+</html>
